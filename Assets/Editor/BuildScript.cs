@@ -30,26 +30,13 @@ public class BuildScript
         PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;
         PlayerSettings.allowedAutorotateToLandscapeLeft = true;
         PlayerSettings.allowedAutorotateToLandscapeRight = true;
-        PlayerSettings.useOSAutorotation = true;
 
         // App Icon configuration
         Texture2D appIcon = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Texture2D/app_icon.png");
         if (appIcon != null)
         {
-            PlayerSettings.SetIcons(UnityEditor.Build.NamedBuildTarget.Unknown, new Texture2D[] { appIcon }, IconKind.Any);
-            PlayerSettings.SetIcons(UnityEditor.Build.NamedBuildTarget.Android, new Texture2D[] { appIcon }, IconKind.Any);
-
-            PlatformIcon[] platformIcons = PlayerSettings.GetPlatformIcons(UnityEditor.Build.NamedBuildTarget.Android, PlatformIconKind.Any);
-            foreach (var pi in platformIcons)
-            {
-                Texture2D[] texs = new Texture2D[pi.maxTextureCount];
-                for (int i = 0; i < texs.Length; i++)
-                {
-                    texs[i] = appIcon;
-                }
-                pi.SetTextures(texs);
-            }
-            PlayerSettings.SetPlatformIcons(UnityEditor.Build.NamedBuildTarget.Android, PlatformIconKind.Any, platformIcons);
+            PlayerSettings.SetIconsForTargetGroup(BuildTargetGroup.Unknown, new Texture2D[] { appIcon });
+            PlayerSettings.SetIconsForTargetGroup(BuildTargetGroup.Android, new Texture2D[] { appIcon });
             Debug.Log("Configured Android icons with " + appIcon.name);
         }
         else
