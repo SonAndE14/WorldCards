@@ -72,3 +72,10 @@ crashlytics-build.properties
 /[Aa]ssets/[Ss]treamingAssets/aa/*
 
 *.log
+
+# Reskin workspace
+_reskin/*
+!_reskin/manifest.json
+!_reskin/style_bible.md
+!_reskin/character_registry.json
+
