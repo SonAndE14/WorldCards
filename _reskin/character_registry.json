@@ -1,0 +1,146 @@
+{
+  "Finn": {
+    "name": "Leo, el Chico Aventurero",
+    "role": "Héroe principal",
+    "description": "Joven explorador intrépido con gorro de aviador de cuero, gafas de bronce sobre la frente, cabello castaño claro alborotado, ojos azules expresivos, túnica azul cielo y cuello crema.",
+    "primary_colors": ["#4AAEE8", "#8B5A2B", "#F5FAFF"]
+  },
+  "Jake": {
+    "name": "Bramble, el Sabueso Mágico",
+    "role": "Compañero mágico",
+    "description": "Sabueso mágico regordete y bonachón de pelaje dorado cálido, orejas redondeadas caídas, gran sonrisa cómplice, ojos expresivos y pañuelo bandana rojo atado al cuello.",
+    "primary_colors": ["#F9D342", "#E63946", "#4A3B2C"]
+  },
+  "PrincessBubblegum": {
+    "name": "Princesa Aurelia",
+    "role": "Líder de la Corona Dulce",
+    "description": "Joven gobernante de cabello largo color lavanda suave, corona dorada minimalista de tres puntas, vestido rosa pastel con ribetes magenta y expresión serena e inteligente.",
+    "primary_colors": ["#F26DA6", "#D9387A", "#FFD15C"]
+  },
+  "Marceline": {
+    "name": "Vesper, la Trovadora Sombría",
+    "role": "Reina de la Noche",
+    "description": "Chica roquera y misteriosa con cabello negro azulado largo, chaqueta de cuero púrpura oscuro, bufanda carmesí, laúd con cuerdas brillantes y sonrisa astuta.",
+    "primary_colors": ["#2C1B4D", "#7B2CBF", "#E63946"]
+  },
+  "IceKing": {
+    "name": "Glacius, el Sabio de la Escarcha",
+    "role": "Monarca del Hielo",
+    "description": "Hechicero anciano de barba blanca esponjosa, túnica azul gélido con cuello de piel, corona de cristal de hielo brillante y cejas pobladas cómicas.",
+    "primary_colors": ["#A0E7E5", "#22577A", "#FFFFFF"]
+  },
+  "BMO": {
+    "name": "Pixie-Bot",
+    "role": "Asistente digital",
+    "description": "Pequeño autómata cuadrangular de color verde menta pastel, pantalla digital retro con carita sonriente, botones de colores y antena esférica.",
+    "primary_colors": ["#80ED99", "#57CC99", "#22577A"]
+  },
+  "FlamePrincess": {
+    "name": "Ignis, doncella de las Brasas",
+    "role": "Princesa elemental",
+    "description": "Joven elemental ígnea con cabello de llamas vivas ondulantes en tonos naranja y amarillo brillante, diadema de obsidiana y vestido de seda carmesí.",
+    "primary_colors": ["#FF7B00", "#FFD000", "#9E0031"]
+  },
+  "LumpySpacePrincess": {
+    "name": "Astrid, espíritu Astral",
+    "role": "Nobleza estelar",
+    "description": "Nube mágica flotante de color violeta suave con forma ondulada, estrella dorada flotante en el centro y expresión graciosa de diva consentida.",
+    "primary_colors": ["#C77DFF", "#9D4EDD", "#FFD15C"]
+  },
+  "Earl": {
+    "name": "Lord Zest",
+    "role": "Noble excéntrico",
+    "description": "Personaje cítrico alargado de color amarillo lima, cuello alto victoriano blanco, monóculo circular y expresión histriónica cómica.",
+    "primary_colors": ["#D8F3DC", "#F9D342", "#2D6A4F"]
+  },
+  "Gunter": {
+    "name": "Pippin",
+    "role": "Mascota pícara",
+    "description": "Pequeño pingüino caricaturesco regordete con pajarita azul marino, pico amarillo curvo y mirada inocente pero traviesa.",
+    "primary_colors": ["#1D3557", "#FFFFFF", "#E9C46A"]
+  },
+  "CinnamonBun": {
+    "name": "Muffin",
+    "role": "Criatura pastelera",
+    "description": "Ser esférico de masa dulce esponjosa dorada, glaseado blanco en espiral superior, mejillas sonrosadas y patitas diminutas.",
+    "primary_colors": ["#E0A96D", "#F5EBE0", "#DDB469"]
+  },
+  "PeppermintButler": {
+    "name": "Sir Mint",
+    "role": "Mayordomo misterioso",
+    "description": "Criatura circular de caramelo de menta con franjas rojas y blancas en espiral, elegante esmoquin negro con pajarita roja y ojos penetrantes.",
+    "primary_colors": ["#E63946", "#FFFFFF", "#111111"]
+  },
+  "LadyRainicorn": {
+    "name": "Prisma",
+    "role": "Criatura mística",
+    "description": "Dragona serpentina etérea con cuerpo blanco nacarado, crin y cola con gradiente arcoíris suave y un cuerno de luz dorada.",
+    "primary_colors": ["#FFFFFF", "#4EA8DE", "#F72585"]
+  },
+  "MagicMan": {
+    "name": "Jester",
+    "role": "Hechicero errante",
+    "description": "Pícaro prestidigitador con sombrero verde de bufón con cascabeles dorados, chaleco rojo y capa ondeante, sonrisa cómica de mago travieso.",
+    "primary_colors": ["#38B000", "#D00000", "#FFB703"]
+  },
+  "Hunson": {
+    "name": "Lord Malakor",
+    "role": "Señor de la Umbra",
+    "description": "Caballero señorial de piel gris azulada, traje de gala formal con corbata y solapas carmesí, ojos amarillos y aura oscura estilizada.",
+    "primary_colors": ["#1A1A24", "#6B0504", "#FFE66D"]
+  },
+  "Ricardio": {
+    "name": "Corazón Carmesí",
+    "role": "Villano encantador",
+    "description": "Criatura estilizada con forma de gema corazón rubí pulida con rostro aristocrático tallado, capa victoriana y cuello alzado.",
+    "primary_colors": ["#A4161A", "#BA181B", "#F5FAFF"]
+  },
+  "Fionna": {
+    "name": "Lyra, la Guerrera Novata",
+    "role": "Heroína alternativa",
+    "description": "Joven aventurera con boina azul oscuro, cabello rubio largo recogido, mochila de viaje de cuero y espada de madera.",
+    "primary_colors": ["#0077B6", "#FFDD00", "#E0A96D"]
+  },
+  "Cake": {
+    "name": "Mochi",
+    "role": "Gata compañera",
+    "description": "Gata blanca y calicó regordeta con manchas marrones y naranjas, cascabel dorado en cinta roja y cola esponjosa.",
+    "primary_colors": ["#FFFFFF", "#E76F51", "#264653"]
+  },
+  "DonutGoon": {
+    "name": "Goonie",
+    "role": "Guardia de confitería",
+    "description": "Guardián esférico con coraza de rosquilla de chocolate, yelmo de bronce pulido y pequeño escudo redondo.",
+    "primary_colors": ["#6F4E37", "#D4A373", "#BC6C25"]
+  },
+  "ElFisto": {
+    "name": "Grip",
+    "role": "Pugilista",
+    "description": "Luchador caricaturesco con gran guantelete de boxeo acorazado, cinta roja en la frente y expresión desafiante.",
+    "primary_colors": ["#D90429", "#2B2D42", "#8D99AE"]
+  },
+  "DrDonut": {
+    "name": "Dr. Glaze",
+    "role": "Boticario",
+    "description": "Científico bonachón con cuerpo de rosquilla glaseada rosa, gafas redondas grandes y bata blanca de boticario.",
+    "primary_colors": ["#F72585", "#FFFFFF", "#4CC9F0"]
+  },
+  "BananaGuard": {
+    "name": "Guardián Solar",
+    "role": "Soldado raso",
+    "description": "Centinela estilizado con armadura de placas doradas cilíndricas, yelmo con penacho verde y alabarda ceremonial.",
+    "primary_colors": ["#FFD60A", "#38B000", "#003566"]
+  },
+  "PrincessCookie": {
+    "name": "Princesa Dulce",
+    "role": "Dama de honor",
+    "description": "Jovencita con vestido acampanado color galleta tostada, detalles de chispas de colores, diadema perlada y sonrisa amable.",
+    "primary_colors": ["#DDA15E", "#BC6C25", "#FEFAE0"]
+  },
+  "LumpySpacePrince": {
+    "name": "Príncipe Nebula",
+    "role": "Príncipe astral",
+    "description": "Forma nubosa flotante de color violeta profundo con tiara estelar dorada y gafas de sol estilizadas.",
+    "primary_colors": ["#7209B7", "#3A0CA3", "#FFD166"]
+  }
+}
