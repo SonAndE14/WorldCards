@@ -72,6 +72,58 @@ public class BuildScript
         }
     }
 
+    public static void BuildWindowsV2()
+    {
+        PlayerSettings.insecureHttpOption = InsecureHttpOption.AlwaysAllowed;
+
+        string buildDir = "D:/DEV/MGame/WorldCards/Builds/Windows_v2";
+        if (!Directory.Exists(buildDir))
+        {
+            Directory.CreateDirectory(buildDir);
+        }
+
+        string exePath = Path.Combine(buildDir, "WorldCards.exe");
+
+        List<string> sceneList = new List<string>();
+        foreach (EditorBuildSettingsScene scene in EditorBuildSettings.scenes)
+        {
+            if (scene.enabled && !string.IsNullOrEmpty(scene.path))
+            {
+                sceneList.Add(scene.path);
+            }
+        }
+
+        if (sceneList.Count == 0)
+        {
+            sceneList.Add("Assets/Scene/Scenes/StartupScene.unity");
+            sceneList.Add("Assets/Scene/_hirez/Scenes/BattleScene.unity");
+        }
+
+        EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Standalone, BuildTarget.StandaloneWindows64);
+
+        BuildPlayerOptions buildPlayerOptions = new BuildPlayerOptions();
+        buildPlayerOptions.scenes = sceneList.ToArray();
+        buildPlayerOptions.locationPathName = exePath;
+        buildPlayerOptions.target = BuildTarget.StandaloneWindows64;
+        buildPlayerOptions.options = BuildOptions.Development;
+
+        Debug.Log("Starting Windows v2 build with " + sceneList.Count + " scenes to: " + exePath);
+
+        BuildReport report = BuildPipeline.BuildPlayer(buildPlayerOptions);
+        BuildSummary summary = report.summary;
+
+        if (summary.result == BuildResult.Succeeded)
+        {
+            Debug.Log("Windows v2 build SUCCESS: " + summary.totalSize + " bytes written to " + exePath);
+            EditorApplication.Exit(0);
+        }
+        else
+        {
+            Debug.LogError("Windows v2 build FAILED: Result=" + summary.result + ", Errors=" + summary.totalErrors);
+            EditorApplication.Exit(1);
+        }
+    }
+
     public static void BuildWindows()
     {
         PlayerSettings.insecureHttpOption = InsecureHttpOption.AlwaysAllowed;
