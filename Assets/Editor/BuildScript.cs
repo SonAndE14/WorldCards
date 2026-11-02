@@ -1,0 +1,68 @@
+using System;
+using System.IO;
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEditor.Build.Reporting;
+using UnityEngine;
+
+public class BuildScript
+{
+    public static void BuildAndroid()
+    {
+        EditorPrefs.SetBool("JdkUseEmbedded", true);
+        EditorPrefs.SetBool("SdkUseEmbedded", true);
+        EditorPrefs.SetBool("NdkUseEmbedded", true);
+        EditorPrefs.SetString("AndroidSdkRoot", "D:/DEV/tools/Unity/Hub/Editor/6000.6.7f1/Editor/Data/PlaybackEngines/AndroidPlayer/SDK");
+        EditorPrefs.SetString("AndroidJdkRoot", "D:/DEV/tools/Unity/Hub/Editor/6000.6.7f1/Editor/Data/PlaybackEngines/AndroidPlayer/OpenJDK");
+        EditorPrefs.SetString("JdkPath", "D:/DEV/tools/Unity/Hub/Editor/6000.6.7f1/Editor/Data/PlaybackEngines/AndroidPlayer/OpenJDK");
+        EditorPrefs.SetString("AndroidNdkRoot", "D:/DEV/tools/Unity/Hub/Editor/6000.6.7f1/Editor/Data/PlaybackEngines/AndroidPlayer/NDK");
+        EditorPrefs.SetString("AndroidNdkRootR27c", "D:/DEV/tools/Unity/Hub/Editor/6000.6.7f1/Editor/Data/PlaybackEngines/AndroidPlayer/NDK");
+
+        string buildDir = "D:/DEV/MGame/WorldCards/Builds";
+        if (!Directory.Exists(buildDir))
+        {
+            Directory.CreateDirectory(buildDir);
+        }
+
+        string apkPath = Path.Combine(buildDir, "WorldCards.apk");
+
+        List<string> sceneList = new List<string>();
+        foreach (EditorBuildSettingsScene scene in EditorBuildSettings.scenes)
+        {
+            if (scene.enabled && !string.IsNullOrEmpty(scene.path))
+            {
+                sceneList.Add(scene.path);
+            }
+        }
+
+        if (sceneList.Count == 0)
+        {
+            sceneList.Add("Assets/Scene/Scenes/StartupScene.unity");
+            sceneList.Add("Assets/Scene/_hirez/Scenes/BattleScene.unity");
+        }
+
+        EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android);
+
+        BuildPlayerOptions buildPlayerOptions = new BuildPlayerOptions();
+        buildPlayerOptions.scenes = sceneList.ToArray();
+        buildPlayerOptions.locationPathName = apkPath;
+        buildPlayerOptions.target = BuildTarget.Android;
+        buildPlayerOptions.options = BuildOptions.Development;
+
+        Debug.Log("Starting Android build with " + sceneList.Count + " scenes to: " + apkPath);
+
+        BuildReport report = BuildPipeline.BuildPlayer(buildPlayerOptions);
+        BuildSummary summary = report.summary;
+
+        if (summary.result == BuildResult.Succeeded)
+        {
+            Debug.Log("Android build SUCCESS: " + summary.totalSize + " bytes written to " + apkPath);
+            EditorApplication.Exit(0);
+        }
+        else
+        {
+            Debug.LogError("Android build FAILED: Result=" + summary.result + ", Errors=" + summary.totalErrors);
+            EditorApplication.Exit(1);
+        }
+    }
+}

@@ -22,4 +22,18 @@
 - **Compilación de Scripts**:
   - Compilación de todos los scripts (`Assembly-CSharp.dll`, `Assembly-CSharp-firstpass.dll`, plugins) **EXITOSA al 100%** bajo el compilador de Unity 6 (Roslyn C# 8/9).
 - **Base de Datos de Assets**:
-  - Proceso de re-importación inicial de la librería de assets (modelos 3D, texturas, audios WAV, prefabs) en ejecución para la versión 6000.6.7f1.
+  - Proceso de re-importación inicial de la librería de assets (modelos 3D, texturas, audios WAV, prefabs) completado exitosamente para la versión 6000.6.7f1.
+
+## [2026-11-01] Configuración del Toolchain Android y Generación del APK
+- **Toolchain Android para Unity 6**:
+  - OpenJDK 17 vinculado en `AndroidPlayer/OpenJDK` (`D:\DEV\tools\jdk\jdk-17.0.20.1+1`).
+  - Android SDK vinculado en `AndroidPlayer/SDK` (`D:\DEV\tools\android-sdk`).
+  - Instalado `build-tools;36.0.0` requerido para Unity 6000.
+  - Instalado Android NDK r27c (`android-ndk-r27c`) en `AndroidPlayer/NDK`.
+- **Script de Automatización de Build**:
+  - Implementado `Assets/Editor/BuildScript.cs` para ejecución headless/batchmode de builds de Android.
+- **Generación de APK Oficial**:
+  - Comando ejecutado con `Unity.exe -batchmode -executeMethod BuildScript.BuildAndroid`.
+  - Resultado: **Build Finished, Result: Success** (Exit code 0).
+  - Archivo generado: `D:\DEV\MGame\WorldCards\Builds\WorldCards.apk` (Tamaño: 387,738,646 bytes / ~370 MB).
+  - Escenas integradas: `StartupScene.unity` y `BattleScene.unity` con todos los recursos originales y lógica completa.
