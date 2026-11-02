@@ -37,3 +37,10 @@
   - Resultado: **Build Finished, Result: Success** (Exit code 0).
   - Archivo generado: `D:\DEV\MGame\WorldCards\Builds\WorldCards.apk` (Tamaño: 387,738,646 bytes / ~370 MB).
   - Escenas integradas: `StartupScene.unity` y `BattleScene.unity` con todos los recursos originales y lógica completa.
+
+## [2026-11-01] Generación de Ejecutable Nativo para Windows (PC Playtesting)
+- **Compilación Standalone Windows 64-bit**:
+  - Implementado `BuildScript.BuildWindows` para generar el player nativo de PC con DirectX 12.
+  - Resultado: **Build Finished, Result: Success** (Exit code 0).
+  - Ejecutable generado en: `D:\DEV\MGame\WorldCards\Builds\Windows\WorldCards.exe`.
+  - Prueba de arranque exitosa: El motor arranca en Unity 6000.6.7f1 sin cuelgues ni errores de dependencias.
