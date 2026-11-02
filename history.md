@@ -44,3 +44,26 @@
   - Resultado: **Build Finished, Result: Success** (Exit code 0).
   - Ejecutable generado en: `D:\DEV\MGame\WorldCards\Builds\Windows\WorldCards.exe`.
   - Prueba de arranque exitosa: El motor arranca en Unity 6000.6.7f1 sin cuelgues ni errores de dependencias.
+
+## [2026-11-01] Compatibilidad Total Android 12 a 16+ (64-bit ARM64) y Corrección de Conexiones HTTP
+- **Problema Detectado en Dispositivos Modernos (Android 14-16)**:
+  - Los teléfonos con Android 14, 15 y 16 (ej. Pixel 7/8/9, Galaxy S24, etc.) son exclusivamente de 64 bits y rechazan ejecutables que solo tengan librerías `armeabi-v7a` (32 bits), mostrando el mensaje de "No es compatible con tu teléfono".
+  - Unity bloqueaba por defecto conexiones HTTP planas (`insecureHttpOption: 0`), causando la excepción `InvalidOperationException: Insecure connection not allowed` en la pantalla de autenticación.
+- **Solución Implementada**:
+  1. **Migración del Backend Android a IL2CPP**:
+     - `scriptingBackend: Android: 1` (IL2CPP) con NDK r27c.
+     - `AndroidTargetArchitectures`: Habilitado **`arm64-v8a`** (64 bits) y `armeabi-v7a`.
+  2. **Compatibilidad de Versiones de Android (12 a 16+)**:
+     - `minSdkVersion: 31` (Android 12).
+     - `targetSdkVersion: 36` (Android 16 / Baklava).
+     - `compileSdkVersion: 36` (Android 16 SDK platform instalado vía sdkmanager).
+  3. **Permiso de Conexiones Inseguras / HTTP**:
+     - `PlayerSettings.insecureHttpOption = InsecureHttpOption.AlwaysAllowed` (valor `2`).
+     - `AuthScreenController.cs`: Protegidas todas las llamadas `WWW` en bloques `try/catch` para que si el servidor no responde o no hay internet, el juego ofrezca continuar en modo offline/invitado sin lanzar excepciones rojas en consola.
+     - `SQSettings.cs`: Reemplazadas llamadas `[DllImport("__Internal")]` incompatibles con el linker de Android por definiciones multiplataforma.
+- **Verificación**:
+  - `aapt dump badging` verificado:
+    - `compileSdkVersion: '36'`, `targetSdkVersion: '36'`, `sdkVersion: '31'`
+    - `native-code: 'arm64-v8a' 'armeabi-v7a'`
+  - APK generado: `D:\DEV\MGame\WorldCards\Builds\WorldCards.apk` (387.1 MB).
+  - Windows Player actualizado: `D:\DEV\MGame\WorldCards\Builds\Windows\WorldCards.exe`.

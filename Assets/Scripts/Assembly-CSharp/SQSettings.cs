@@ -113,6 +113,7 @@ public class SQSettings
 	{
 	}
 
+#if UNITY_IOS && !UNITY_EDITOR
 	[DllImport("__Internal")]
 	private static extern string getBundleIdentifier();
 
@@ -121,6 +122,11 @@ public class SQSettings
 
 	[DllImport("__Internal")]
 	private static extern string getCFBundleShortVersion();
+#else
+	private static string getBundleIdentifier() { return "com.turner.cardwars"; }
+	private static string getCFBundleVersion() { return "1.0.0"; }
+	private static string getCFBundleShortVersion() { return "1.0.0"; }
+#endif
 
 	private static string getJsonPath(string filePath)
 	{

@@ -18,6 +18,12 @@ public class BuildScript
         EditorPrefs.SetString("AndroidNdkRoot", "D:/DEV/tools/Unity/Hub/Editor/6000.6.7f1/Editor/Data/PlaybackEngines/AndroidPlayer/NDK");
         EditorPrefs.SetString("AndroidNdkRootR27c", "D:/DEV/tools/Unity/Hub/Editor/6000.6.7f1/Editor/Data/PlaybackEngines/AndroidPlayer/NDK");
 
+        PlayerSettings.SetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
+        PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARMv7 | AndroidArchitecture.ARM64;
+        PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel31;
+        PlayerSettings.Android.targetSdkVersion = (AndroidSdkVersions)36;
+        PlayerSettings.insecureHttpOption = InsecureHttpOption.AlwaysAllowed;
+
         string buildDir = "D:/DEV/MGame/WorldCards/Builds";
         if (!Directory.Exists(buildDir))
         {
@@ -68,6 +74,8 @@ public class BuildScript
 
     public static void BuildWindows()
     {
+        PlayerSettings.insecureHttpOption = InsecureHttpOption.AlwaysAllowed;
+
         string buildDir = "D:/DEV/MGame/WorldCards/Builds/Windows";
         if (!Directory.Exists(buildDir))
         {

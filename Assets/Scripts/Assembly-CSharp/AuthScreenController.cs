@@ -84,48 +84,54 @@ public class AuthScreenController : MonoBehaviour
         {
             if (yes)
             {
-                WWW www = new WWW(SQSettings.SERVER_URL+ "account/create?user=" + PlayerPrefs.GetString("user") + "&pass=" + PlayerPrefs.GetString("pass"));
-                UnityEngine.Debug.Log("Attempting to create player account: " + www.url);
-
-                while (!www.isDone)
-                {
-                }
-
-                object response = null;
-
-
                 try
                 {
-                    response = MiniJSON.Json.Deserialize(www.text);
-                }
-                catch (Exception e)
-                {
-                    OnPlayerFailedToAuthenticate(www.error);
-                }
+                    WWW www = new WWW(SQSettings.SERVER_URL+ "account/create?user=" + PlayerPrefs.GetString("user") + "&pass=" + PlayerPrefs.GetString("pass"));
+                    UnityEngine.Debug.Log("Attempting to create player account: " + www.url);
 
-                UnityEngine.Debug.Log(response);
-
-                if (response == null)
-                {
-                    UnityEngine.Debug.Log(www.error);
-                    OnPlayerFailedToAuthenticate(www.error);
-                }
-                else
-                {
-                    Dictionary<string, object> responseData = (Dictionary<string, object>)response;
-
-                    if (responseData.ContainsKey("success") && (bool)responseData["success"])
+                    while (!www.isDone)
                     {
-                        UnityEngine.Debug.Log("Account Created");
-						SocialLogin();
+                    }
+
+                    object response = null;
+
+                    try
+                    {
+                        response = MiniJSON.Json.Deserialize(www.text);
+                    }
+                    catch (Exception)
+                    {
+                        OnPlayerFailedToAuthenticate(www.error);
+                        return;
+                    }
+
+                    UnityEngine.Debug.Log(response);
+
+                    if (response == null)
+                    {
+                        UnityEngine.Debug.Log(www.error);
+                        OnPlayerFailedToAuthenticate(www.error);
                     }
                     else
                     {
-                        UnityEngine.Debug.Log("Authentication failed");
-                        OnPlayerFailedToAuthenticate((string)responseData["message"]);
+                        Dictionary<string, object> responseData = (Dictionary<string, object>)response;
+
+                        if (responseData.ContainsKey("success") && (bool)responseData["success"])
+                        {
+                            UnityEngine.Debug.Log("Account Created");
+                            SocialLogin();
+                        }
+                        else
+                        {
+                            UnityEngine.Debug.Log("Authentication failed");
+                            OnPlayerFailedToAuthenticate((string)responseData["message"]);
+                        }
                     }
                 }
-
+                catch (Exception ex)
+                {
+                    OnPlayerFailedToAuthenticate("Failed to connect: " + ex.Message);
+                }
             }
             else
             {
@@ -211,30 +217,33 @@ public class AuthScreenController : MonoBehaviour
             PlayerPrefs.SetString("user", Username);
             PlayerPrefs.SetString("pass", Password);
 
-            WWW www = new WWW(SQSettings.SERVER_URL + "account/exists?user=" + PlayerPrefs.GetString("user"));
-            UnityEngine.Debug.Log("Attempting to authenticate player: " + www.url);
-
-            while (!www.isDone)
+            try
             {
+                WWW www = new WWW(SQSettings.SERVER_URL + "account/exists?user=" + PlayerPrefs.GetString("user"));
+                UnityEngine.Debug.Log("Attempting to authenticate player: " + www.url);
+
+                while (!www.isDone)
+                {
+                }
+
+                if (string.IsNullOrEmpty(www.error) && www.text == "true")
+                {
+                    Invoke("SocialLogin", 0.5f);
+                }
+                else if (string.IsNullOrEmpty(www.error) && www.text == "false")
+                {
+                    OnPlayerCreateAccount();
+                }
+                else
+                {
+                    OnPlayerFailedToAuthenticate("Server did not respond (" + (www.error ?? "Offline") + ").");
+                }
             }
-
-            object response = null;
-
-            UnityEngine.Debug.Log(response);
-
-			if (www.text == "true")
-			{
-				Invoke("SocialLogin", 0.5f);
-			}
-			else if (www.text == "false")
-			{
-				OnPlayerCreateAccount();
-			}
-			else
-			{
-				OnPlayerFailedToAuthenticate("Server did not respond.");
-			}
-            
+            catch (Exception ex)
+            {
+                UnityEngine.Debug.LogWarning("Authentication error: " + ex.Message);
+                OnPlayerFailedToAuthenticate("Network error: " + ex.Message);
+            }
         }
     }
 
